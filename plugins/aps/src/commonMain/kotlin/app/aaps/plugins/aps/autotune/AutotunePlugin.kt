@@ -504,8 +504,8 @@ class AutotunePlugin(
             tunedIsfMgdl = tuned.isf,
             currentIc = pumpProfile.ic,
             tunedIc = tuned.ic,
-            canUpdate = updateButtonVisibility == View.VISIBLE,
-            canRevert = updateButtonVisibility != View.VISIBLE,
+            canUpdate = updateButtonVisibility == UPDATE_BUTTON_SHOWN,
+            canRevert = updateButtonVisibility != UPDATE_BUTTON_SHOWN,
             trace = traceDays.takeIf { it.isNotEmpty() }?.let { AutotuneTrace(it.toList(), tuned.basalUnTuned.toList(), traceCapMax, traceCapMin) }
         )
     }
@@ -603,7 +603,7 @@ class AutotunePlugin(
         val localName = pumpProfile.profileName
         tuned.profileName = localName
         updateProfile(tuned)
-        updateButtonVisibility = View.GONE
+        updateButtonVisibility = UPDATE_BUTTON_HIDDEN
         saveLastRun()
         uel.log(action = Action.STORE_PROFILE, source = Sources.Autotune, value = ValueWithUnit.SimpleString(localName))
         return true
@@ -614,7 +614,7 @@ class AutotunePlugin(
         val localName = pumpProfile.profileName
         tunedProfile?.profileName = ""
         updateProfile(pumpProfile)
-        updateButtonVisibility = View.VISIBLE
+        updateButtonVisibility = UPDATE_BUTTON_SHOWN
         saveLastRun()
         uel.log(action = Action.STORE_PROFILE, source = Sources.Autotune, value = ValueWithUnit.SimpleString(localName))
         return true
@@ -737,12 +737,12 @@ class AutotunePlugin(
     companion object {
 
         /**
-         * The update button is shown. The value of Android's `View.VISIBLE`, which this was before the
+         * The update button is shown. The value of Android's `UPDATE_BUTTON_SHOWN`, which this was before the
          * move to common code: a saved last run holds the number.
          */
         const val UPDATE_BUTTON_SHOWN = 0
 
-        /** The update button is hidden. The value of Android's `View.GONE`, see [UPDATE_BUTTON_SHOWN]. */
+        /** The update button is hidden. The value of Android's `UPDATE_BUTTON_HIDDEN`, see [UPDATE_BUTTON_SHOWN]. */
         const val UPDATE_BUTTON_HIDDEN = 8
     }
 }

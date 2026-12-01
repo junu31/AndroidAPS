@@ -57,7 +57,7 @@ import androidx.compose.ui.window.DialogProperties
 import app.aaps.core.interfaces.profile.Profile
 import app.aaps.core.interfaces.profile.ProfileFunction
 import app.aaps.core.interfaces.resources.ResourceHelper
-import app.aaps.core.utils.MidnightUtils
+import app.aaps.core.interfaces.utils.MidnightTime
 import app.aaps.plugins.main.R
 import app.aaps.plugins.main.general.dashboard.DashColors
 import app.aaps.plugins.main.general.dashboard.WizardPrefill
@@ -144,7 +144,7 @@ class MealRecords(
 
     private fun meals(id: String) = data.meals.filter { it.foodId == id && !it.legacy }.sortedByDescending { it.time }
     private fun food(id: String) = data.foods.firstOrNull { it.id == id }
-    private fun icNow(time: Long) = profileNow?.getIcTimeFromMidnight(MidnightUtils.secondsFromMidnight(time))
+    private fun icNow(time: Long) = profileNow?.getIcTimeFromMidnight(MidnightTime.secondsFromMidnight(time, app.aaps.core.data.time.SystemTimeZone.current()))
     private fun f1(v: Double) = String.format(Locale.getDefault(), "%.1f", v)
     private fun f2(v: Double) = String.format(Locale.getDefault(), "%.2f", v)
     private val day = SimpleDateFormat("M/d", Locale.getDefault())
@@ -818,7 +818,7 @@ class MealRecords(
 
     @Composable
     private fun ProfileCompare(m: MealRecord, e: MealEval) {
-        val sec = MidnightUtils.secondsFromMidnight(m.time)
+        val sec = MidnightTime.secondsFromMidnight(m.time, app.aaps.core.data.time.SystemTimeZone.current())
         val now = profileNow
         val ic = now?.getIcTimeFromMidnight(sec) ?: return
         val isf = now.getIsfMgdlTimeFromMidnight(sec)

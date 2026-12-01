@@ -562,7 +562,7 @@ class DashboardController(
 
     private suspend fun updateStats() {
         val now = dateUtil.now()
-        val midnight = MidnightTime.calc(now)
+        val midnight = MidnightTime.before(now, app.aaps.core.data.time.SystemTimeZone.current())
         val units = profileFunction.getUnits()
         val lowMgdl = profileUtil.convertToMgdlDetect(preferences.get(UnitDoubleKey.OverviewLowMark))
         val highMgdl = profileUtil.convertToMgdlDetect(preferences.get(UnitDoubleKey.OverviewHighMark))

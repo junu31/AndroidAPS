@@ -178,7 +178,7 @@ Rules:
 
     private suspend fun loadQuality(): List<WeeklyReviewMath.DayQuality> {
         val now = dateUtil.now()
-        return WeeklyReviewMath.dayStarts(now, MidnightTime.calc(now), DAYS).map { start ->
+        return WeeklyReviewMath.dayStarts(now, MidnightTime.before(now, app.aaps.core.data.time.SystemTimeZone.current()), DAYS).map { start ->
             val end = start + T_DAY
             WeeklyReviewMath.DayQuality(
                 dayStart = start,

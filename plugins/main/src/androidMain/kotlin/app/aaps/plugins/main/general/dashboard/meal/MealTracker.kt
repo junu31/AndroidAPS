@@ -20,7 +20,7 @@ import app.aaps.core.interfaces.profile.ProfileFunction
 import app.aaps.core.interfaces.resources.ResourceHelper
 import app.aaps.core.interfaces.ui.UiInteraction
 import app.aaps.core.interfaces.utils.DateUtil
-import app.aaps.core.utils.MidnightUtils
+import app.aaps.core.interfaces.utils.MidnightTime
 import app.aaps.plugins.main.R
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -116,7 +116,7 @@ class MealTracker(
         val now = dateUtil.now()
         val time = now + T.mins(carbTimeMin.toLong()).msecs()
         val profile = profileFunction.getProfile(time) ?: profileFunction.getProfile()
-        val sec = MidnightUtils.secondsFromMidnight(time)
+        val sec = MidnightTime.secondsFromMidnight(time, app.aaps.core.data.time.SystemTimeZone.current())
         // state at entry: last BG and its change over 15 min, IOB (bolus + basal), COB
         val last = persistenceLayer.getLastGlucoseValue()?.takeIf { now - it.timestamp < T.mins(15).msecs() }
         val before = last?.let { l ->
@@ -351,7 +351,7 @@ class MealTracker(
     }
 
     /** current profile IC at the given time */
-    suspend fun currentIc(time: Long = dateUtil.now()): Double? = profileFunction.getProfile()?.getIcTimeFromMidnight(MidnightUtils.secondsFromMidnight(time))
+    suspend fun currentIc(time: Long = dateUtil.now()): Double? = profileFunction.getProfile()?.getIcTimeFromMidnight(MidnightTime.secondsFromMidnight(time, app.aaps.core.data.time.SystemTimeZone.current()))
 
     companion object {
 
